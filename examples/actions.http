@@ -1,0 +1,260 @@
+@base = http://127.0.0.1:19715
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/establish-collection
+Content-Type: application/json
+
+{
+  "collection": "disability-desk",
+  "clock": 10
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/grant-reader-scope
+Content-Type: application/json
+
+{
+  "collection": "disability-desk",
+  "actor": "desk-operator",
+  "epoch": 1,
+  "starts": 10,
+  "expires": 85,
+  "scopes": [
+    "reader"
+  ],
+  "channels": [
+    "borrower-copy"
+  ]
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/register-branch-instructions
+Content-Type: application/json
+
+{
+  "collection": "disability-desk",
+  "import_id": "morning-records",
+  "rows": [
+    {
+      "revision": 1,
+      "known_at": 10,
+      "starts": 10,
+      "until": 90,
+      "scope": "reader",
+      "source": "reference-1",
+      "record": {
+        "title": "Réservation · point de prêt",
+        "excerpt": "Apportez le numéro de réservation.",
+        "model": "metro-fold-a",
+        "aliases": [
+          "metro-a"
+        ],
+        "branch": "canal-branch",
+        "phase": "pickup",
+        "language": "fr",
+        "step": "reservation",
+        "instruction": "Apportez le numéro de réservation.",
+        "frequency": "specific"
+      }
+    },
+    {
+      "revision": 1,
+      "known_at": 10,
+      "starts": 10,
+      "until": 90,
+      "scope": "reader",
+      "source": "reference-2",
+      "record": {
+        "title": "Comptoir · canal",
+        "excerpt": "Présentez-vous au comptoir nord.",
+        "model": "metro-fold-a",
+        "aliases": [
+          "metro-a"
+        ],
+        "branch": "canal-branch",
+        "phase": "pickup",
+        "language": "fr",
+        "step": "counter",
+        "instruction": "Présentez-vous au comptoir nord.",
+        "frequency": "specific"
+      }
+    },
+    {
+      "revision": 1,
+      "known_at": 10,
+      "starts": 10,
+      "until": 90,
+      "scope": "reader",
+      "source": "reference-3",
+      "record": {
+        "title": "Reçu · point de prêt",
+        "excerpt": "Gardez le reçu de prêt.",
+        "model": "metro-fold-a",
+        "aliases": [
+          "metro-a"
+        ],
+        "branch": "canal-branch",
+        "phase": "pickup",
+        "language": "fr",
+        "step": "receipt",
+        "instruction": "Gardez le reçu de prêt.",
+        "frequency": "specific"
+      }
+    },
+    {
+      "revision": 1,
+      "known_at": 10,
+      "starts": 10,
+      "until": 90,
+      "scope": "reader",
+      "source": "intake-damaged",
+      "record": {
+        "title": "Réservation · point de prêt",
+        "excerpt": "Apportez le numéro de réservation.",
+        "model": "metro-fold-a",
+        "aliases": [
+          "metro-a"
+        ],
+        "branch": "canal-branch",
+        "phase": "pickup",
+        "language": "fr",
+        "step": "install",
+        "instruction": "Apportez le numéro de réservation.",
+        "frequency": "specific"
+      }
+    }
+  ]
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/register-branch-instructions
+Content-Type: application/json
+
+{
+  "collection": "disability-desk",
+  "import_id": "morning-records",
+  "rows": [
+    {
+      "revision": 1,
+      "known_at": 10,
+      "starts": 10,
+      "until": 90,
+      "scope": "reader",
+      "source": "reference-1",
+      "record": {
+        "title": "Réservation · point de prêt",
+        "excerpt": "Apportez le numéro de réservation.",
+        "model": "metro-fold-a",
+        "aliases": [
+          "metro-a"
+        ],
+        "branch": "canal-branch",
+        "phase": "pickup",
+        "language": "fr",
+        "step": "reservation",
+        "instruction": "Apportez le numéro de réservation.",
+        "frequency": "specific"
+      }
+    },
+    {
+      "revision": 1,
+      "known_at": 10,
+      "starts": 10,
+      "until": 90,
+      "scope": "reader",
+      "source": "reference-2",
+      "record": {
+        "title": "Comptoir · canal",
+        "excerpt": "Présentez-vous au comptoir nord.",
+        "model": "metro-fold-a",
+        "aliases": [
+          "metro-a"
+        ],
+        "branch": "canal-branch",
+        "phase": "pickup",
+        "language": "fr",
+        "step": "counter",
+        "instruction": "Présentez-vous au comptoir nord.",
+        "frequency": "specific"
+      }
+    },
+    {
+      "revision": 1,
+      "known_at": 10,
+      "starts": 10,
+      "until": 90,
+      "scope": "reader",
+      "source": "reference-3",
+      "record": {
+        "title": "Reçu · point de prêt",
+        "excerpt": "Gardez le reçu de prêt.",
+        "model": "metro-fold-a",
+        "aliases": [
+          "metro-a"
+        ],
+        "branch": "canal-branch",
+        "phase": "pickup",
+        "language": "fr",
+        "step": "receipt",
+        "instruction": "Gardez le reçu de prêt.",
+        "frequency": "specific"
+      }
+    },
+    {
+      "revision": 1,
+      "known_at": 10,
+      "starts": 10,
+      "until": 90,
+      "scope": "reader",
+      "source": "intake-damaged",
+      "record": {
+        "title": "Réservation · point de prêt",
+        "excerpt": "Apportez le numéro de réservation.",
+        "model": "metro-fold-a",
+        "aliases": [
+          "metro-a"
+        ],
+        "branch": "canal-branch",
+        "phase": "pickup",
+        "language": "fr",
+        "step": "install",
+        "instruction": "Apportez le numéro de réservation.",
+        "frequency": "specific"
+      }
+    }
+  ]
+}
+
+###
+
+# 5. Expected HTTP 200
+POST {{base}}/v1/actions/find-borrowing-path
+Content-Type: application/json
+
+{
+  "collection": "disability-desk",
+  "actor": "desk-operator",
+  "channel": "borrower-copy",
+  "query": {
+    "words": "réservation rendez-vous",
+    "model": "metro-fold-a",
+    "branch": "canal-branch",
+    "phase": "pickup",
+    "language": "fr-ca",
+    "fallback": true
+  }
+}

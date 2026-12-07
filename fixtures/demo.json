@@ -1,0 +1,532 @@
+[
+  {
+    "action": "establish-collection",
+    "data": {
+      "collection": "disability-desk",
+      "clock": 10
+    },
+    "expect": {
+      "clock": 10
+    }
+  },
+  {
+    "action": "grant-reader-scope",
+    "data": {
+      "collection": "disability-desk",
+      "actor": "desk-operator",
+      "epoch": 1,
+      "starts": 10,
+      "expires": 85,
+      "scopes": [
+        "reader"
+      ],
+      "channels": [
+        "borrower-copy"
+      ]
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "register-branch-instructions",
+    "data": {
+      "collection": "disability-desk",
+      "import_id": "morning-records",
+      "rows": [
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-1",
+          "record": {
+            "title": "Réservation · point de prêt",
+            "excerpt": "Apportez le numéro de réservation.",
+            "model": "metro-fold-a",
+            "aliases": [
+              "metro-a"
+            ],
+            "branch": "canal-branch",
+            "phase": "pickup",
+            "language": "fr",
+            "step": "reservation",
+            "instruction": "Apportez le numéro de réservation.",
+            "frequency": "specific"
+          }
+        },
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-2",
+          "record": {
+            "title": "Comptoir · canal",
+            "excerpt": "Présentez-vous au comptoir nord.",
+            "model": "metro-fold-a",
+            "aliases": [
+              "metro-a"
+            ],
+            "branch": "canal-branch",
+            "phase": "pickup",
+            "language": "fr",
+            "step": "counter",
+            "instruction": "Présentez-vous au comptoir nord.",
+            "frequency": "specific"
+          }
+        },
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-3",
+          "record": {
+            "title": "Reçu · point de prêt",
+            "excerpt": "Gardez le reçu de prêt.",
+            "model": "metro-fold-a",
+            "aliases": [
+              "metro-a"
+            ],
+            "branch": "canal-branch",
+            "phase": "pickup",
+            "language": "fr",
+            "step": "receipt",
+            "instruction": "Gardez le reçu de prêt.",
+            "frequency": "specific"
+          }
+        },
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "intake-damaged",
+          "record": {
+            "title": "Réservation · point de prêt",
+            "excerpt": "Apportez le numéro de réservation.",
+            "model": "metro-fold-a",
+            "aliases": [
+              "metro-a"
+            ],
+            "branch": "canal-branch",
+            "phase": "pickup",
+            "language": "fr",
+            "step": "install",
+            "instruction": "Apportez le numéro de réservation.",
+            "frequency": "specific"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 3,
+      "rejected": [
+        {
+          "row": 4,
+          "code": "invalid_source"
+        }
+      ]
+    }
+  },
+  {
+    "action": "register-branch-instructions",
+    "data": {
+      "collection": "disability-desk",
+      "import_id": "morning-records",
+      "rows": [
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-1",
+          "record": {
+            "title": "Réservation · point de prêt",
+            "excerpt": "Apportez le numéro de réservation.",
+            "model": "metro-fold-a",
+            "aliases": [
+              "metro-a"
+            ],
+            "branch": "canal-branch",
+            "phase": "pickup",
+            "language": "fr",
+            "step": "reservation",
+            "instruction": "Apportez le numéro de réservation.",
+            "frequency": "specific"
+          }
+        },
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-2",
+          "record": {
+            "title": "Comptoir · canal",
+            "excerpt": "Présentez-vous au comptoir nord.",
+            "model": "metro-fold-a",
+            "aliases": [
+              "metro-a"
+            ],
+            "branch": "canal-branch",
+            "phase": "pickup",
+            "language": "fr",
+            "step": "counter",
+            "instruction": "Présentez-vous au comptoir nord.",
+            "frequency": "specific"
+          }
+        },
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-3",
+          "record": {
+            "title": "Reçu · point de prêt",
+            "excerpt": "Gardez le reçu de prêt.",
+            "model": "metro-fold-a",
+            "aliases": [
+              "metro-a"
+            ],
+            "branch": "canal-branch",
+            "phase": "pickup",
+            "language": "fr",
+            "step": "receipt",
+            "instruction": "Gardez le reçu de prêt.",
+            "frequency": "specific"
+          }
+        },
+        {
+          "revision": 1,
+          "known_at": 10,
+          "starts": 10,
+          "until": 90,
+          "scope": "reader",
+          "source": "intake-damaged",
+          "record": {
+            "title": "Réservation · point de prêt",
+            "excerpt": "Apportez le numéro de réservation.",
+            "model": "metro-fold-a",
+            "aliases": [
+              "metro-a"
+            ],
+            "branch": "canal-branch",
+            "phase": "pickup",
+            "language": "fr",
+            "step": "install",
+            "instruction": "Apportez le numéro de réservation.",
+            "frequency": "specific"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "replayed": true
+    }
+  },
+  {
+    "action": "find-borrowing-path",
+    "data": {
+      "collection": "disability-desk",
+      "actor": "desk-operator",
+      "channel": "borrower-copy",
+      "query": {
+        "words": "réservation rendez-vous",
+        "model": "metro-fold-a",
+        "branch": "canal-branch",
+        "phase": "pickup",
+        "language": "fr-ca",
+        "fallback": true
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "guide_ready",
+        "handoff": true,
+        "model": "metro-fold-a",
+        "locale": "fr",
+        "fallback": true,
+        "phase": "pickup",
+        "path": [
+          {
+            "position": 1,
+            "step": "reservation",
+            "instruction": "Apportez le numéro de réservation."
+          },
+          {
+            "position": 2,
+            "step": "counter",
+            "instruction": "Présentez-vous au comptoir nord."
+          },
+          {
+            "position": 3,
+            "step": "receipt",
+            "instruction": "Gardez le reçu de prêt."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "action": "open-borrowing-help",
+    "data": {
+      "collection": "disability-desk",
+      "actor": "desk-operator",
+      "channel": "borrower-copy",
+      "query": {
+        "words": "réservation rendez-vous",
+        "model": "metro-fold-a",
+        "branch": "canal-branch",
+        "phase": "pickup",
+        "language": "fr-ca",
+        "fallback": true
+      },
+      "thread": "morning-counter-21"
+    },
+    "expect": {
+      "decision": {
+        "state": "guide_ready",
+        "handoff": true,
+        "model": "metro-fold-a",
+        "locale": "fr",
+        "fallback": true,
+        "phase": "pickup",
+        "path": [
+          {
+            "position": 1,
+            "step": "reservation",
+            "instruction": "Apportez le numéro de réservation."
+          },
+          {
+            "position": 2,
+            "step": "counter",
+            "instruction": "Présentez-vous au comptoir nord."
+          },
+          {
+            "position": 3,
+            "step": "receipt",
+            "instruction": "Gardez le reçu de prêt."
+          }
+        ]
+      },
+      "turn": 1
+    }
+  },
+  {
+    "action": "prepare-handoff",
+    "data": {
+      "thread": "morning-counter-21",
+      "actor": "desk-operator",
+      "receipt": "handoff-01",
+      "turn": 1
+    },
+    "expect": {
+      "state": "draft"
+    }
+  },
+  {
+    "action": "issue-handoff",
+    "data": {
+      "thread": "morning-counter-21",
+      "actor": "desk-operator",
+      "receipt": "handoff-01"
+    },
+    "expect": {
+      "state": "sent",
+      "decision": {
+        "state": "guide_ready",
+        "handoff": true,
+        "model": "metro-fold-a",
+        "locale": "fr",
+        "fallback": true,
+        "phase": "pickup",
+        "path": [
+          {
+            "position": 1,
+            "step": "reservation",
+            "instruction": "Apportez le numéro de réservation."
+          },
+          {
+            "position": 2,
+            "step": "counter",
+            "instruction": "Présentez-vous au comptoir nord."
+          },
+          {
+            "position": 3,
+            "step": "receipt",
+            "instruction": "Gardez le reçu de prêt."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "action": "register-branch-instructions",
+    "data": {
+      "collection": "disability-desk",
+      "import_id": "dated-correction",
+      "rows": [
+        {
+          "revision": 1,
+          "known_at": 20,
+          "starts": 20,
+          "until": 90,
+          "scope": "reader",
+          "source": "reference-addendum",
+          "record": {
+            "title": "Comptoir · canal",
+            "excerpt": "Présentez-vous au comptoir est.",
+            "model": "metro-fold-a",
+            "aliases": [
+              "metro-a"
+            ],
+            "branch": "canal-branch",
+            "phase": "pickup",
+            "language": "fr",
+            "step": "counter",
+            "instruction": "Présentez-vous au comptoir est.",
+            "frequency": "specific"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1
+    }
+  },
+  {
+    "action": "find-borrowing-path",
+    "data": {
+      "collection": "disability-desk",
+      "actor": "desk-operator",
+      "channel": "borrower-copy",
+      "query": {
+        "words": "réservation rendez-vous",
+        "model": "metro-fold-a",
+        "branch": "canal-branch",
+        "phase": "pickup",
+        "language": "fr-ca",
+        "fallback": true
+      }
+    },
+    "expect": {
+      "decision": {
+        "state": "guide_ready",
+        "handoff": true,
+        "model": "metro-fold-a",
+        "locale": "fr",
+        "fallback": true,
+        "phase": "pickup",
+        "path": [
+          {
+            "position": 1,
+            "step": "reservation",
+            "instruction": "Apportez le numéro de réservation."
+          },
+          {
+            "position": 2,
+            "step": "counter",
+            "instruction": "Présentez-vous au comptoir nord."
+          },
+          {
+            "position": 3,
+            "step": "receipt",
+            "instruction": "Gardez le reçu de prêt."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "action": "advance-reading-clock",
+    "data": {
+      "collection": "disability-desk",
+      "clock": 20,
+      "expected": 10
+    },
+    "expect": {
+      "clock": 20
+    }
+  },
+  {
+    "action": "reread-answer",
+    "data": {
+      "thread": "morning-counter-21",
+      "actor": "desk-operator",
+      "turn": 1
+    },
+    "expect": {
+      "changed": true,
+      "decision": {
+        "state": "instructions_conflict",
+        "handoff": false,
+        "locale": "fr",
+        "steps": [
+          "counter"
+        ]
+      }
+    }
+  },
+  {
+    "action": "issue-handoff",
+    "data": {
+      "thread": "morning-counter-21",
+      "actor": "desk-operator",
+      "receipt": "handoff-01"
+    },
+    "error": 410
+  },
+  {
+    "action": "refine-question",
+    "data": {
+      "thread": "morning-counter-21",
+      "actor": "desk-operator",
+      "expected_turn": 1,
+      "changes": {
+        "fallback": false
+      }
+    },
+    "expect": {
+      "turn": 2
+    }
+  },
+  {
+    "action": "revoke-reader-scope",
+    "data": {
+      "collection": "disability-desk",
+      "actor": "desk-operator",
+      "epoch": 2,
+      "starts": 20
+    },
+    "expect": {
+      "epoch": 2
+    }
+  },
+  {
+    "action": "find-borrowing-path",
+    "data": {
+      "collection": "disability-desk",
+      "actor": "desk-operator",
+      "channel": "borrower-copy",
+      "query": {
+        "words": "réservation rendez-vous",
+        "model": "metro-fold-a",
+        "branch": "canal-branch",
+        "phase": "pickup",
+        "language": "fr-ca",
+        "fallback": true
+      }
+    },
+    "error": 403
+  }
+]
